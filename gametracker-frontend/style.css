@@ -1,0 +1,308 @@
+/* style.css - Estilos para GameTracker */
+/* 🎨 Paleta de colores */
+
+:root {
+  --verde-crema: #F9F5DB;
+  --verde-menta-suave: #CFE1B9;
+  --verde-salvia: #B5C99A;
+  --verde-oliva-claro: #97A97C;
+  --verde-musgo: #87986A;
+  --verde-bosque: #718355;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--verde-crema);
+  color: var(--verde-bosque);
+  font-size: 14px;
+}
+
+.hidden { display: none; }
+
+/* 🔝 Navbar */
+.navbar {
+  background: var(--verde-bosque);
+  color: var(--verde-crema);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 1.5rem;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 100;
+}
+
+.logo img { height: 45px; border-radius: 50%; }
+
+.menu { display: flex; gap: 8px; }
+
+.buscador {
+  flex: 1;
+  max-width: 260px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  font-size: 0.9rem;
+}
+
+/* 🔘 Botones */
+button {
+  background: var(--verde-salvia);
+  color: var(--verde-bosque);
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+button.oval { padding: 8px 18px; border-radius: 40px; }
+button.rounded { padding: 6px 12px; border-radius: 12px; }
+button:hover { background: var(--verde-oliva-claro); color: white; }
+
+/* 🌄 Hero */
+.hero {
+  background: url("img/fondo.jpg") center/cover no-repeat fixed;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  flex-direction: column;
+  padding-top: 70px;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+  transition: opacity 0.8s ease-in-out;
+}
+.hero h1 { font-size: 1.8rem; }
+.hero p { font-size: 1rem; }
+.fade-in { animation: fadeIn 1.8s ease-in forwards; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+.fade-out { animation: fadeOut 1s ease forwards; }
+@keyframes fadeOut { from {opacity:1;} to {opacity:0; transform:translateY(-30px);} }
+
+/* 🕹️ Galería */
+#galeria {
+  margin-top: 90px;
+  padding: 2rem;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+
+  /* Fondo con imagen */
+  background: url("img/fondo-galeria.jpg") no-repeat center center fixed;
+  background-size: cover;
+  position: relative; /* necesario para overlay */
+}
+
+/* Overlay opcional para oscurecer el fondo y resaltar juegos */
+#galeria::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4); /* ajusta la opacidad */
+  z-index: 0;
+}
+
+#galeria h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1; /* encima del overlay */
+}
+
+.juegos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1; /* asegura que los juegos estén encima del overlay */
+}
+
+.juego {
+  background: var(--verde-menta-suave);
+  border-radius: 12px;
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  transition: 0.3s;
+  font-size: 1rem;
+}
+
+.juego img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.juego h3 {
+  font-size: 1.2rem;
+  margin: 0.6rem 0;
+}
+
+.juego p {
+  font-size: 1rem;
+  margin-bottom: 0.8rem;
+}
+
+.juego button {
+  font-size: 0.95rem;
+  padding: 10px 16px;
+}
+
+.juego:hover {
+  transform: translateY(-4px);
+}
+
+/* 🌿 Modal */
+.modal {
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.6);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 9999; /* 🔥 asegura que esté encima de la galería */
+}
+.modal.hidden { display:none; }
+
+.modal-content {
+  background: var(--verde-crema);
+  padding: 1rem;
+  border-radius: 14px;
+  width: 300px;
+  text-align: center;
+  position: relative;
+  z-index: 10000; /* 🔥 aún más alto para el contenido */
+}
+
+.close {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--verde-bosque);
+}
+.close:hover { color: #c0392b; }
+
+/* 🌿 Inputs con íconos */
+.icon-input {
+  position: relative;
+  margin-bottom: 0.8rem;
+}
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: var(--verde-bosque);
+  pointer-events: none;
+}
+.icon-input input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid var(--verde-musgo);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background: #fff;
+  color: var(--verde-bosque);
+  box-sizing: border-box;
+}
+.icon-input input::placeholder { color: #839080; }
+
+/* 🧑 Perfil */
+.perfil-card { width: 300px; }
+.progress-bar {
+  background: #ddd; border-radius: 10px; height: 12px; margin: 10px 0;
+}
+.progress {
+  height: 100%; border-radius: 10px;
+  background: var(--verde-oliva-claro);
+  transition: width 0.5s ease;
+}
+
+/* 🎮 Juegos jugados */
+#listaJuegos li {
+  margin-bottom: 0.6rem;
+  font-size: 0.9rem;
+}
+
+/* ⭐ Reseñas */
+.reseña-item {
+  background: #fff;
+  border: 1px solid var(--verde-musgo);
+  border-radius: 10px;
+  padding: 0.6rem;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  font-size: 0.85rem;
+}
+.reseña-item:hover { transform: translateY(-4px); }
+
+.estrellas {
+  color: gold;
+  font-size: 0.9rem;
+  margin: 4px 0;
+}
+
+.eliminar-reseña {
+  background: #c0392b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.8rem;
+}
+.eliminar-reseña:hover { background: #a32e20; }
+
+.reseñas-lista {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 0.6rem;
+}
+.reseñas-lista::-webkit-scrollbar { width: 6px; }
+.reseñas-lista::-webkit-scrollbar-thumb {
+  background: var(--verde-musgo);
+  border-radius: 4px;
+}
+
+/* Formulario reseñas */
+#reseñaForm select,
+#reseñaForm input,
+#reseñaForm textarea {
+  width: 100%;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--verde-musgo);
+  font-size: 0.85rem;
+  outline: none;
+  margin-bottom: 0.6rem;
+  color: var(--verde-bosque);
+}
+#reseñaForm button {
+  background: var(--verde-salvia);
+  color: var(--verde-bosque);
+  border: none;
+  border-radius: 10px;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 0.85rem;
+}
+#reseñaForm button:hover {
+  background: var(--verde-oliva-claro);
+  color: white;
+}
+
+/* 🎨 Colores dinámicos de la barra de progreso */
+.progress[data-nivel="1"] { background: var(--verde-oliva-claro); }
+.progress[data-nivel="2"] { background: var(--verde-bosque); }
+.progress[data-nivel="3"] { background: var(--verde-salvia); }
+.progress[data-nivel="4"] { background: var(--verde-menta-suave); }
+.progress[data-nivel="5"] { background: gold; }

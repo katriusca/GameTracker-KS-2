@@ -1,0 +1,151 @@
+<!-- 🌿 gametracker-frontend/index.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GameTracker - Katri 🎮</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- 🔝 NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="img/logo.png" alt="Logo GameTracker" />
+    </div>
+
+    <input type="text" placeholder="Buscar juegos..." class="buscador" />
+
+    <nav class="menu">
+      <button id="btnLogin" class="rounded">Iniciar Sesión</button>
+      <button id="btnRegister" class="rounded">Registrarse</button>
+      <button id="reseñasBtn" class="rounded">Reseñas</button>
+      <button id="agregarJuegoBtn" class="rounded">➕ Agregar Juego</button>
+      <button id="perfilBtn" class="rounded hidden">Perfil</button>
+      <button id="logoutBtn" class="logout-btn hidden">🚪 Cerrar Sesión</button>
+    </nav>
+  </header>
+
+  <!-- 🌄 HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>🎮 Bienvenido a GameTracker</h1>
+      <p>Explora, juega y comparte tus experiencias</p>
+      <div class="auth-buttons">
+        <button id="btnLoginHero" class="oval">Iniciar Sesión</button>
+        <button id="btnRegisterHero" class="oval">Registrarse</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🕹️ GALERÍA -->
+  <section id="galeria" class="hidden">
+    <h2>🎮 Juegos Disponibles</h2>
+    <div class="juegos-grid"></div>
+  </section>
+
+  <!-- Botón para abrir perfil -->
+<button id="perfilBtn" class="rounded">Perfil</button>
+
+<!-- Modal de perfil -->
+<div id="perfilModal" class="modal hidden">
+  <div class="modal-content perfil-card">
+    <span id="closePerfil" class="close">&times;</span>
+    <img src="img/saludo.png" alt="Saludo" class="perfil-saludo" />
+    <h2 id="perfilTitulo">¡Hola, jugador! 👋</h2>
+    <div class="nivel-container">
+      <p>Progreso de jugador:</p>
+      <div class="progress-bar">
+        <div class="progress" id="nivelProgreso"></div>
+      </div>
+      <p id="nivelTexto">Nivel 1 - Novato 🎯</p>
+    </div>
+    <h3>🎮 Juegos jugados:</h3>
+    <ul id="listaJuegos"></ul>
+  </div>
+</div>
+
+  <!-- 🌿 MODAL LOGIN/REGISTER -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2 id="modalTitle">Iniciar Sesión</h2>
+
+      <div class="icon-input">
+        <span class="input-icon"><i class="fa-solid fa-user"></i></span>
+        <input type="text" id="usernameInput" placeholder="Usuario" />
+      </div>
+
+      <div id="emailGroup" class="icon-input hidden">
+        <span class="input-icon"><i class="fa-solid fa-envelope"></i></span>
+        <input type="email" id="emailInput" placeholder="Correo electrónico" />
+      </div>
+
+      <div class="icon-input">
+        <span class="input-icon"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" id="passwordInput" placeholder="Contraseña" />
+      </div>
+
+      <button id="authSubmit" class="oval">Entrar</button>
+    </div>
+  </div>
+
+  <!-- 🌿 MODAL DE RESEÑAS -->
+  <div id="reseñasModal" class="modal hidden">
+    <div class="modal-content reseñas-box">
+      <span id="closeReseñas" class="close">&times;</span>
+      <h2>⭐ Reseñas de Jugadores</h2>
+      <div class="reseñas-lista" id="reseñasLista"></div>
+
+      <form id="reseñaForm">
+        <select id="juegoSelect">
+          <option>Minecraft Classic</option>
+          <option>Fortnite</option>
+          <option>Among Us</option>
+          <option>Zelda: Breath of the Wild</option>
+          <option>Tetris</option>
+          <option>Pac-Man</option>
+          <option>Super Mario Bros</option>
+          <option>League of Legends</option>
+          <option>Call of Duty: Warzone</option>
+          <option>Roblox</option>
+        </select>
+        <input type="number" id="estrellasInput" min="1" max="5" placeholder="⭐ (1-5)">
+        <textarea id="comentarioInput" placeholder="Escribe tu reseña..."></textarea>
+        <button type="submit">Enviar reseña</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 🌿 MODAL AGREGAR JUEGO -->
+  <div id="agregarJuegoModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeAgregarJuego" class="close">&times;</span>
+      <h2>➕ Agregar nuevo juego</h2>
+      <form id="agregarJuegoForm">
+        <input type="text" id="nuevoTitulo" placeholder="Título del juego" required>
+        <textarea id="nuevoDescripcion" placeholder="Descripción" required></textarea>
+        <input type="text" id="nuevoImagen" placeholder="Ruta de imagen (ej: img/nuevo.jpg)" required>
+        <input type="url" id="nuevoUrl" placeholder="URL oficial" required>
+        <button type="submit">Agregar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 📩 FOOTER -->
+  <footer>
+    <p>📸 Instagram: <a href="#">@_katgs</a></p>
+    <p>📧 Email: <a href="mailto:katrisilva37@gmail.com">katrisilva37@gmail.com</a></p>
+    <p>💬 WhatsApp: <a href="https://wa.me/573168730311">+57 3168730311</a></p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+
+
+  
